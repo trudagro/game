@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Квиз-игра</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ЭКРАН 1: Выбор режима игры -->
+  <section id="screen-mode" class="screen active">
+    <h1>🎮 Квиз-игра</h1>
+    <h2>Выберите режим игры</h2>
+    <button id="btn-single" class="btn btn-big">👤 Один игрок</button>
+    <button id="btn-multi" class="btn btn-big">👥 Много игроков</button>
+  </section>
+
+  <!-- ЭКРАН 2: Ввод имени (и команды) -->
+  <section id="screen-name" class="screen">
+    <h2 id="name-title">Представьтесь</h2>
+    <input type="text" id="input-name" placeholder="Ваше имя" maxlength="20">
+    <!-- Поле команды показывается только в мультиплеере -->
+    <input type="text" id="input-team" placeholder="Название команды"
+           maxlength="30" class="hidden">
+    <button id="btn-start" class="btn">Начать игру ▶</button>
+    <button id="btn-back" class="btn btn-secondary">← Назад</button>
+  </section>
+
+  <!-- ЭКРАН 3: Игра -->
+  <section id="screen-game" class="screen">
+    <header class="game-header">
+      <div id="player-info"></div>
+      <div id="score">Баллы: 0</div>
+    </header>
+
+    <!-- Таймер -->
+    <div class="timer-wrap">
+      <div id="timer-bar"></div>
+      <span id="timer-text">30</span>
+    </div>
+
+    <div id="question-box">
+      <p id="question-text">Загрузка задания...</p>
+      <div id="answers"></div>
+    </div>
+
+    <div id="progress">Вопрос 1 / 10</div>
+  </section>
+
+  <!-- ЭКРАН 4: Результаты -->
+  <section id="screen-results" class="screen">
+    <h2>🏆 Результаты</h2>
+    <div id="results-info"></div>
+    <div id="leaderboard"></div>
+    <button id="btn-restart" class="btn">Играть снова 🔄</button>
+  </section>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
